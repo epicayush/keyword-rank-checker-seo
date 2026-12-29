@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body{width:310px;margin:0;padding:16px;font:14px system-ui,sans-serif;background:#fff;color:#14231c}
+  h1{font-size:17px;margin:0 0 12px}
+  label{display:block;margin-bottom:10px}
+  input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #9aa8a0;border-radius:4px;font:inherit}
+  button{width:100%;padding:9px;margin-top:6px;border:1px solid #0b6b45;border-radius:4px;background:#fff;color:#0b6b45;cursor:pointer}
+  #start{background:#0b6b45;color:#fff}
+  #count{font-weight:700}
+  ul{list-style:none;margin:0;padding:0;max-height:150px;overflow-y:auto}
+  li{padding:4px 0;border-top:1px solid #e3e8e5}
+</style>
+<h1>Keyword Rank Checker</h1>
+<label>Keywords (nayi line ya comma se)<textarea id="keywords" rows="5" placeholder="dentist in dubai"></textarea></label>
+<label>Website URL<input id="website" placeholder="https://example.com"></label>
+<label>Country code (optional)<input id="country" placeholder="ae, in, us" maxlength="2"></label>
+<button id="start">Rank check karo</button>
+<button id="stop">Roko</button>
+<button id="download">Excel report (CSV)</button>
+<button id="clear">Report saaf karo</button>
+<p id="status"></p>
+<p id="count"></p>
+<ul id="list"></ul>
+<footer style="text-align:center;font-size:12px;margin-top:12px">Made by EpicAyush · <a href="https://epicayush.in" target="_blank" rel="noopener" style="color:#0b6b45">epicayush.in</a></footer>
+<script src="popup.js"></script>

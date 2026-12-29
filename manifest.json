@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Keyword Rank Checker by EpicAyush",
+  "version": "1.0",
+  "homepage_url": "https://epicayush.in",
+  "description": "Check where a website ranks on Google for your keywords.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["https://www.google.com/search*", "https://www.google.com/sorry/*"], "js": ["content.js"] }
+  ]
+}
