@@ -6,9 +6,8 @@ A Chrome extension that checks where a website ranks on Google for your keywords
 - Check multiple keywords at once (new line or comma separated)
 - Choose how many result pages to search (1 to 10)
 - Shows page number, position and ranking URL
-- Optional country code (`in`, `ae`, `us`)
 - Live count of found and not-found keywords
-- CSV report that opens in Excel
+- Excel report with separate sheets for found and not-found keywords, with your own file name
 
 ## Installation
 1. Download or clone this repository.
@@ -18,9 +17,9 @@ A Chrome extension that checks where a website ranks on Google for your keywords
 
 ## Usage
 1. Click the extension icon.
-2. Enter keywords, your website URL and, if needed, a country code.
-3. Click **Rank check karo**.
-4. When it finishes, click **Excel report (CSV)**.
+2. Enter keywords and your website URL.
+3. Click **Check Rank**.
+4. When it finishes, click **Download Excel Report**.
 
 ## Notes
 - Positions are approximate and vary by location and device.

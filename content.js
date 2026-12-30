@@ -6,7 +6,7 @@ async function run() {
   const { job } = await store.get('job');
   if (!job?.active) return;
   if (location.pathname.startsWith('/sorry')) {
-    if (location.href.includes(job.id)) await store.set({ status: 'CAPTCHA aaya hai. Us tab mein khud solve kijiye, kaam aage badhega.' });
+    if (location.href.includes(job.id)) await store.set({ status: 'CAPTCHA shown. Solve it in that tab to continue.' });
     return;
   }
   if (new URLSearchParams(location.search).get('rc') !== job.id) return;
@@ -31,7 +31,7 @@ async function run() {
   let row;
   if (hit >= 0) row = { keyword, page: job.page + 1, position: job.seen + hit + 1, onPage: hit + 1, url: links[hit] };
   else if (links.length && job.page < (job.pages || 5) - 1) { job.seen += links.length; job.page++; }
-  else row = { keyword, page: '', position: links.length || job.seen ? `Nahi mili (${job.page + 1} page dekhe)` : 'Results nahi padh paya', onPage: '', url: '' };
+  else row = { keyword, page: '', position: links.length || job.seen ? `Not found (checked ${job.page + 1} pages)` : 'Could not read results', onPage: '', url: '' };
 
   if (row) {
     const { rows = [] } = await store.get('rows');
@@ -39,7 +39,7 @@ async function run() {
     job.index++; job.page = 0; job.seen = 0;
   }
   if (job.index >= job.keywords.length) {
-    await store.set({ job: { ...job, active: false }, status: 'Ho gaya. Report download kijiye.' });
+    await store.set({ job: { ...job, active: false }, status: 'Done. Download your report.' });
     return;
   }
   await sleep(2000 + Math.random() * 2000);

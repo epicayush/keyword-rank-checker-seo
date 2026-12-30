@@ -1,27 +1,35 @@
 <!doctype html>
 <meta charset="utf-8">
 <style>
-  body{width:310px;margin:0;padding:16px;font:14px system-ui,sans-serif;background:#fff;color:#14231c}
-  h1{font-size:17px;margin:0 0 12px}
-  label{display:block;margin-bottom:10px}
-  input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #9aa8a0;border-radius:4px;font:inherit}
-  button{width:100%;padding:9px;margin-top:6px;border:1px solid #0b6b45;border-radius:4px;background:#fff;color:#0b6b45;cursor:pointer}
-  #start{background:#0b6b45;color:#fff}
+  :root{color-scheme:dark}
+  body{width:330px;margin:0;padding:16px;font:14px system-ui,sans-serif;background:linear-gradient(160deg,#111a33,#0b1020 70%);color:#e8ecf8}
+  h1{margin:-16px -16px 16px;padding:18px 16px;font-size:18px;text-align:center;background:linear-gradient(120deg,#4f46e5,#0ea5e9);color:#fff}
+  label{display:block;margin-bottom:10px;font-weight:600;font-size:13px}
+  input,textarea,select{width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid #2c3a63;border-radius:8px;background:#151f3d;color:#fff;font:inherit;font-weight:400}
+  input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
+  button{width:100%;padding:10px;margin-top:8px;border:1px solid #2c3a63;border-radius:8px;background:#151f3d;color:#e8ecf8;font:600 13px system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
+  button:hover{filter:brightness(1.25);transform:translateY(-1px)}
+  #start{background:linear-gradient(120deg,#4f46e5,#0ea5e9);border:0;color:#fff}
+  #download{background:#0f9f6e;border:0;color:#fff}
+  #status{color:#9fb0da}
   #count{font-weight:700}
-  ul{list-style:none;margin:0;padding:0;max-height:150px;overflow-y:auto}
-  li{padding:4px 0;border-top:1px solid #e3e8e5}
+  ul{list-style:none;margin:0;padding:0;max-height:160px;overflow-y:auto}
+  li{padding:8px 10px;margin-top:6px;border-radius:8px;background:#151f3d}
+  footer a{color:#38bdf8 !important}
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
-<h1>Keyword Rank Checker</h1>
-<label>Keywords (nayi line ya comma se)<textarea id="keywords" rows="5" placeholder="dentist in dubai"></textarea></label>
+<h1>🔍 Keyword Rank Checker</h1>
+<label>Keywords (new line or comma)<textarea id="keywords" rows="5" placeholder="dentist in dubai"></textarea></label>
 <label>Website URL<input id="website" placeholder="https://example.com"></label>
-<label>Country code (optional)<input id="country" placeholder="ae, in, us" maxlength="2"></label>
-<label>Kitne page tak search karein<select id="pages" style="width:100%;padding:8px;margin-top:4px;font:inherit"><option value="1">Sirf page 1</option><option value="2">Page 2 tak</option><option value="3">Page 3 tak</option><option value="4">Page 4 tak</option><option value="5" selected>Page 5 tak</option><option value="6">Page 6 tak</option><option value="7">Page 7 tak</option><option value="8">Page 8 tak</option><option value="9">Page 9 tak</option><option value="10">Page 10 tak</option></select></label>
-<button id="start">Rank check karo</button>
-<button id="stop">Roko</button>
-<button id="download">Excel report (CSV)</button>
-<button id="clear">Report saaf karo</button>
+<label>Search up to<select id="pages" style="width:100%;padding:8px;margin-top:4px;font:inherit"><option value="1">Page 1 only</option><option value="2">Up to page 2</option><option value="3">Up to page 3</option><option value="4">Up to page 4</option><option value="5" selected>Up to page 5</option><option value="6">Up to page 6</option><option value="7">Up to page 7</option><option value="8">Up to page 8</option><option value="9">Up to page 9</option><option value="10">Up to page 10</option></select></label>
+<button id="start">Check Rank</button>
+<button id="stop">Stop</button>
+<label style="margin:10px 0 0">File name<input id="filename" placeholder="rank-report"></label>
+<button id="download">Download Excel Report</button>
+<button id="clear">Clear Report</button>
 <p id="status"></p>
 <p id="count"></p>
 <ul id="list"></ul>
 <footer style="text-align:center;font-size:12px;margin-top:12px">Made by EpicAyush · <a href="https://epicayush.in" target="_blank" rel="noopener" style="color:#0b6b45">epicayush.in</a></footer>
+<script src="xlsx.js"></script>
 <script src="popup.js"></script>
