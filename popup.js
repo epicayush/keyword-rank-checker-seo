@@ -22,7 +22,7 @@ $('start').onclick = async () => {
   } catch {}
   if (!keywords.length || !domain.includes('.')) return void ($('status').textContent = 'Keyword aur sahi website URL daaliye.');
   const country = $('country').value.trim().toLowerCase();
-  const job = { id: 'r' + Date.now(), active: true, keywords, domain, country, index: 0, page: 0, seen: 0 };
+  const job = { id: 'r' + Date.now(), active: true, keywords, domain, country, pages: Number($('pages').value), index: 0, page: 0, seen: 0 };
   await store.set({ job, status: 'Shuru ho raha hai.' });
   chrome.windows.create({ url: `https://www.google.com/search?q=${encodeURIComponent(keywords[0])}&start=0&hl=en&pws=0${country ? '&gl=' + country : ''}&rc=${job.id}` });
 };

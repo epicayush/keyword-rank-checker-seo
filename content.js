@@ -30,7 +30,7 @@ async function run() {
 
   let row;
   if (hit >= 0) row = { keyword, page: job.page + 1, position: job.seen + hit + 1, onPage: hit + 1, url: links[hit] };
-  else if (links.length && job.page < 4) { job.seen += links.length; job.page++; }
+  else if (links.length && job.page < (job.pages || 5) - 1) { job.seen += links.length; job.page++; }
   else row = { keyword, page: '', position: links.length || job.seen ? `Nahi mili (${job.page + 1} page dekhe)` : 'Results nahi padh paya', onPage: '', url: '' };
 
   if (row) {
