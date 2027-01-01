@@ -4,6 +4,7 @@ A Chrome extension that checks where a website ranks on Google for your keywords
 
 ## Features
 - Check multiple keywords at once (new line or comma separated)
+- Duplicate keywords are searched once and listed in a separate sheet
 - Choose how many result pages to search (1 to 10)
 - Shows page number, position and ranking URL
 - Live count of found and not-found keywords
